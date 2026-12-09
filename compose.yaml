@@ -1,0 +1,30 @@
+services:
+  database:
+    image: postgres:16.11-bookworm
+    environment:
+      POSTGRES_DB: sprinttrace
+      POSTGRES_USER: sprinttrace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "sprinttrace", "-d", "sprinttrace"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    mem_limit: 384m
+    cpus: 0.75
+  app:
+    build: .
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+      APP_PASSWORD: ${APP_PASSWORD:?Set APP_PASSWORD}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      database:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.50
+volumes:
+  pg-data:
