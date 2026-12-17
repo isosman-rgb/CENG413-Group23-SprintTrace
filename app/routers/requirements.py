@@ -31,7 +31,12 @@ def _serialize_req(db: Session, r: Requirement) -> dict:
         "acceptance_criteria": [c for c in r.acceptance_criteria.split("\n") if c.strip()],
         "derived_status": r.derived_status,
         "linked_tests": [
-            {"id": tc.id, "code": tc.code, "title": tc.title, "status": latest_run_status(db, tc.id)}
+            {
+                "id": tc.id,
+                "code": tc.code,
+                "title": tc.title,
+                "status": latest_run_status(db, tc.id),
+            }
             for tc in tcs
         ],
     }
@@ -93,7 +98,9 @@ def create_requirement(
         raise HTTPException(status_code=404, detail="Epic not found in this project.")
     criteria = [c.strip() for c in payload.acceptance_criteria if c.strip()]
     if not criteria:
-        raise HTTPException(status_code=422, detail="At least one acceptance criterion is required.")
+        raise HTTPException(
+            status_code=422, detail="At least one acceptance criterion is required."
+        )
 
     req = Requirement(
         code=next_code(db, Requirement, project_id, "REQ"),
@@ -107,7 +114,13 @@ def create_requirement(
     db.add(req)
     db.flush()
     log_history(
-        db, project_id, "REQUIREMENT", req.id, "CREATED", f"{req.code} · {req.title}", user.full_name
+        db,
+        project_id,
+        "REQUIREMENT",
+        req.id,
+        "CREATED",
+        f"{req.code} · {req.title}",
+        user.full_name,
     )
     db.commit()
     db.refresh(req)
@@ -133,7 +146,9 @@ def update_requirement(
         raise HTTPException(status_code=404, detail="Epic not found in this project.")
     criteria = [c.strip() for c in payload.acceptance_criteria if c.strip()]
     if not criteria:
-        raise HTTPException(status_code=422, detail="At least one acceptance criterion is required.")
+        raise HTTPException(
+            status_code=422, detail="At least one acceptance criterion is required."
+        )
 
     req.epic_id = epic.id
     req.title = payload.title.strip()

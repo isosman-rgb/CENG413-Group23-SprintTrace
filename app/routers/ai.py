@@ -128,7 +128,9 @@ async def draft_test_cases(
                 },
                 {
                     "action": "Reload view and confirm persisted state",
-                    "expected_result": criteria[1] if len(criteria) > 1 else "Updated state is visible",
+                    "expected_result": criteria[1]
+                    if len(criteria) > 1
+                    else "Updated state is visible",
                 },
             ],
         },

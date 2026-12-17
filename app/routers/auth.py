@@ -221,9 +221,7 @@ def seed_demo_workspace(db: Session = Depends(get_db)):
         db.add(SprintRequirement(sprint_id=sprint.id, requirement_id=req1.id))
         db.add(SprintRequirement(sprint_id=sprint.id, requirement_id=req2.id))
 
-        run = TestRun(
-            test_case_id=tc1.id, sprint_id=sprint.id, executed_by=user_objs["QA"].id
-        )
+        run = TestRun(test_case_id=tc1.id, sprint_id=sprint.id, executed_by=user_objs["QA"].id)
         db.add(run)
         db.flush()
         db.add_all(

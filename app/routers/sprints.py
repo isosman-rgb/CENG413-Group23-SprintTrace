@@ -36,7 +36,9 @@ def list_sprints(
     db: Session = Depends(get_db),
 ):
     get_project_role(db, project_id, user.id)
-    sprints = db.query(Sprint).filter(Sprint.project_id == project_id).order_by(Sprint.id.desc()).all()
+    sprints = (
+        db.query(Sprint).filter(Sprint.project_id == project_id).order_by(Sprint.id.desc()).all()
+    )
     return [
         {
             "id": s.id,
@@ -46,7 +48,9 @@ def list_sprints(
             "state": s.state,
             "requirement_ids": [
                 sr.requirement_id
-                for sr in db.query(SprintRequirement).filter(SprintRequirement.sprint_id == s.id).all()
+                for sr in db.query(SprintRequirement)
+                .filter(SprintRequirement.sprint_id == s.id)
+                .all()
             ],
         }
         for s in sprints
@@ -132,7 +136,9 @@ def assign_requirement_to_sprint(
         raise HTTPException(status_code=404, detail="Requirement not found in project.")
     exists = (
         db.query(SprintRequirement)
-        .filter(SprintRequirement.sprint_id == sprint.id, SprintRequirement.requirement_id == req.id)
+        .filter(
+            SprintRequirement.sprint_id == sprint.id, SprintRequirement.requirement_id == req.id
+        )
         .first()
     )
     if not exists:
@@ -201,7 +207,12 @@ def sprint_board(
     verified = len(lanes["VERIFIED"])
     failed = len(lanes["FAILED"])
     return {
-        "sprint": {"id": sprint.id, "name": sprint.name, "goal": sprint.goal, "state": sprint.state},
+        "sprint": {
+            "id": sprint.id,
+            "name": sprint.name,
+            "goal": sprint.goal,
+            "state": sprint.state,
+        },
         "metrics": {
             "total": total,
             "verified": verified,
@@ -265,7 +276,12 @@ def traceability_matrix(
     get_project_role(db, project_id, user.id)
     epics = db.query(Epic).filter(Epic.project_id == project_id).order_by(Epic.id.asc()).all()
     epic_map = {e.id: e for e in epics}
-    reqs = db.query(Requirement).filter(Requirement.project_id == project_id).order_by(Requirement.id.asc()).all()
+    reqs = (
+        db.query(Requirement)
+        .filter(Requirement.project_id == project_id)
+        .order_by(Requirement.id.asc())
+        .all()
+    )
 
     rows = []
     covered = 0

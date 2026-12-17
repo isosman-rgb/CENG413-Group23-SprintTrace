@@ -109,7 +109,13 @@ def start_run(
     db.flush()
     recompute_run_and_requirement(db, run)
     log_history(
-        db, tc.project_id, "TEST_RUN", run.id, "STARTED", f"Run started for {tc.code}", user.full_name
+        db,
+        tc.project_id,
+        "TEST_RUN",
+        run.id,
+        "STARTED",
+        f"Run started for {tc.code}",
+        user.full_name,
     )
     db.commit()
     db.refresh(run)

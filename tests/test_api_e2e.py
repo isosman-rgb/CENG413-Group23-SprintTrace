@@ -91,9 +91,7 @@ def test_full_demo_flow_rbac_403_evidence_and_ai():
     assert req["derived_status"] == "WAITING_FOR_TESTS"
 
     # 4. BONUS 1: QA tries to delete requirement -> MUST return 403 Forbidden
-    del_res = client.delete(
-        f"/api/requirements/{req['id']}", headers=_auth_header(qa_token)
-    )
+    del_res = client.delete(f"/api/requirements/{req['id']}", headers=_auth_header(qa_token))
     assert del_res.status_code == 403
 
     # 5. QA creates Test Case, copies it, and starts a run
@@ -146,9 +144,7 @@ def test_full_demo_flow_rbac_403_evidence_and_ai():
     assert r_fail["derived_run_status"] == "FAILED"
     assert r_fail["derived_requirement_status"] == "FAILED"
 
-    board = client.get(
-        f"/api/sprints/{sprint['id']}/board", headers=_auth_header(pm_token)
-    ).json()
+    board = client.get(f"/api/sprints/{sprint['id']}/board", headers=_auth_header(pm_token)).json()
     assert board["metrics"]["failed"] == 1
     assert len(board["lanes"]["FAILED"]) == 1
 
