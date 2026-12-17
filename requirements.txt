@@ -1,7 +1,7 @@
-fastapi==0.115.6
+fastapi>=0.136.3
 uvicorn[standard]==0.34.0
 SQLAlchemy==2.0.36
 psycopg2-binary==2.9.10
-PyJWT==2.10.1
-python-multipart==0.0.20
+PyJWT>=2.15.0
+python-multipart>=0.0.31
 httpx==0.28.1
