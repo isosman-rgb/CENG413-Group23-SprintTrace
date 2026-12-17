@@ -81,7 +81,7 @@ jobs:
           docker stop st-smoke && docker rm st-smoke
 
       - name: Trivy image vulnerability scan (HIGH & CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           image-ref: "sprinttrace:ci"
           format: "table"
