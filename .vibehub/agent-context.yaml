@@ -1,0 +1,7 @@
+bootstrap_url: "https://vibehub-okan-university.atptech.services/api/v1/agent/bootstrap?scenario=greenfield&skillset=default"
+last_etag: "\"vibehub-agent-141\""
+last_content_version: 141
+last_breaking_ack: 121
+last_entry_prompt_version: 141
+last_fetched_at: "2026-12-17T15:51:24Z"
+last_scenario: "greenfield"
